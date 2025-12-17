@@ -1,0 +1,13 @@
+{
+    "asset": "354759f9ac2a2cb4f835874a6a41fd9f",
+    "fileName": "019b2a14-8595-736f-8227-6e8ca2354747.wav",
+    "prompt": "win chime",
+    "negativePrompt": "",
+    "model": "5de0686a-fb27-40e5-9df0-28ae810d70ca",
+    "modelName": "ElevenLabs Sound Effects V2",
+    "customSeed": -1,
+    "w3CTraceId": "0147c7e9187f6df263a3e46938c1669e",
+    "duration": 10.0,
+    "autoTrim": false,
+    "hasReference": false
+}

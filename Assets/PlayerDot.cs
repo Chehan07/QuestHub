@@ -24,6 +24,7 @@ public class PlayerDot : MonoBehaviour
     public GameObject nextLevelButton;
     void Start()
     {
+        AudioManager.instance.StopBackgroundMusic();
         level = PlayerPrefs.GetInt("CurrentLevel", 1);
 
         timeToSurvive = Mathf.Max(
@@ -50,6 +51,7 @@ public class PlayerDot : MonoBehaviour
             {
                 PlayerPrefs.SetInt("UnlockedLevel", level + 1);
             }
+            AudioManager.instance.PlayWin();
 
             messageText.text = "LEVEL " + level + " COMPLETE!";
             isGameOver = true;
@@ -87,6 +89,8 @@ public class PlayerDot : MonoBehaviour
 
         if (collision.gameObject.CompareTag("Obstacle"))
         {
+            AudioManager.instance.PlayLose();
+
             messageText.text = "GAME OVER"; ;
             isGameOver = true;
             restartButton.SetActive(true);
@@ -96,20 +100,28 @@ public class PlayerDot : MonoBehaviour
     }
     public void RestartGame()
     {
+        AudioManager.instance.StopGameSounds(); // stops win/lose
+        AudioManager.instance.PlayClick();      // click sound
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     public void GoToMainMenu()
     {
+        AudioManager.instance.StopGameSounds(); // stops win/lose
+        AudioManager.instance.PlayClick();      // click sound
         SceneManager.LoadScene("MainMenu");
     }
 
     public void QuitGame()
     {
+        AudioManager.instance.StopGameSounds(); // stops win/lose
+        AudioManager.instance.PlayClick();      // click sound
         Application.Quit();
     }
     public void NextLevel()
     {
+        AudioManager.instance.StopGameSounds(); // stops win/lose
+        AudioManager.instance.PlayClick();      // click sound
         //PlayerPrefs.SetInt("Level", level + 1);
         int unlockedLevel = PlayerPrefs.GetInt("UnlockedLevel", 1);
         PlayerPrefs.SetInt("CurrentLevel", unlockedLevel);

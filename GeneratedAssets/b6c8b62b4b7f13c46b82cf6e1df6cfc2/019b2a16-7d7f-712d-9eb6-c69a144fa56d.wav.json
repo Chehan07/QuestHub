@@ -1,0 +1,13 @@
+{
+    "asset": "b6c8b62b4b7f13c46b82cf6e1df6cfc2",
+    "fileName": "019b2a16-7d7f-712d-9eb6-c69a144fa56d.wav",
+    "prompt": "losse buzz",
+    "negativePrompt": "",
+    "model": "5de0686a-fb27-40e5-9df0-28ae810d70ca",
+    "modelName": "ElevenLabs Sound Effects V2",
+    "customSeed": -1,
+    "w3CTraceId": "d9ce27d341647e48980ab31440e7915a",
+    "duration": 10.0,
+    "autoTrim": false,
+    "hasReference": false
+}

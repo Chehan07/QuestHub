@@ -14,6 +14,7 @@ public class MainMenuScript : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        AudioManager.instance.PlayBackgroundMusic();
         int unlockedLevel = PlayerPrefs.GetInt("UnlockedLevel", 1);
 
         if (unlockedLevel > 1)
@@ -32,20 +33,24 @@ public class MainMenuScript : MonoBehaviour
     }
     public void PlayGame()
     {
+        AudioManager.instance.PlayClick();
         PlayerPrefs.SetInt("CurrentLevel", 1);
         PlayerPrefs.SetInt("UnlockedLevel", 1);
         SceneManager.LoadScene("Game");
     }
     public void QuitGame()
     {
+        AudioManager.instance.PlayClick();
         Application.Quit();
     }
     public void OpenSettings()
     {
+        AudioManager.instance.PlayClick();
         SceneManager.LoadScene("Settings");
     }
     public void ContinueGame()
     {
+        AudioManager.instance.PlayClick();
         int unlockedLevel = PlayerPrefs.GetInt("UnlockedLevel", 1);
         PlayerPrefs.SetInt("CurrentLevel", unlockedLevel);
 

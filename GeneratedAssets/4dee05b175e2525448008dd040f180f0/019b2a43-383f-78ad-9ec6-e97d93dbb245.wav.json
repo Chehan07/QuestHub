@@ -1,0 +1,13 @@
+{
+    "asset": "4dee05b175e2525448008dd040f180f0",
+    "fileName": "019b2a43-383f-78ad-9ec6-e97d93dbb245.wav",
+    "prompt": "Action Fightingh music",
+    "negativePrompt": "",
+    "model": "5de0686a-fb27-40e5-9df0-28ae810d70ca",
+    "modelName": "ElevenLabs Sound Effects V2",
+    "customSeed": -1,
+    "w3CTraceId": "1719919d0b3eeafa922a0faa94425a1a",
+    "duration": 10.0,
+    "autoTrim": false,
+    "hasReference": false
+}

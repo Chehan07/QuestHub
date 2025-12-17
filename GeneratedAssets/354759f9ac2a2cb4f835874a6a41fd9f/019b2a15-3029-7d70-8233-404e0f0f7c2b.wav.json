@@ -1,0 +1,13 @@
+{
+    "asset": "354759f9ac2a2cb4f835874a6a41fd9f",
+    "fileName": "019b2a15-3029-7d70-8233-404e0f0f7c2b.wav",
+    "prompt": "final fantasy 6 victory",
+    "negativePrompt": "",
+    "model": "5de0686a-fb27-40e5-9df0-28ae810d70ca",
+    "modelName": "ElevenLabs Sound Effects V2",
+    "customSeed": -1,
+    "w3CTraceId": "6d80c29cf791669276181520cd6abd5f",
+    "duration": 10.0,
+    "autoTrim": false,
+    "hasReference": false
+}

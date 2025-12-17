@@ -1,0 +1,13 @@
+{
+    "asset": "b6c8b62b4b7f13c46b82cf6e1df6cfc2",
+    "fileName": "019b2a19-47a4-7394-b558-f2e610a1ec52.wav",
+    "prompt": "sad game over music\n",
+    "negativePrompt": "",
+    "model": "5de0686a-fb27-40e5-9df0-28ae810d70ca",
+    "modelName": "ElevenLabs Sound Effects V2",
+    "customSeed": -1,
+    "w3CTraceId": "cc779f8ce55e2709c634302f9e0c1b19",
+    "duration": 10.0,
+    "autoTrim": false,
+    "hasReference": false
+}

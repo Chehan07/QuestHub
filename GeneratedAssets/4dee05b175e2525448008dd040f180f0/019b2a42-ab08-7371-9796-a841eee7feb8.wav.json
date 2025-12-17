@@ -1,0 +1,13 @@
+{
+    "asset": "4dee05b175e2525448008dd040f180f0",
+    "fileName": "019b2a42-ab08-7371-9796-a841eee7feb8.wav",
+    "prompt": "main menu music\n",
+    "negativePrompt": "",
+    "model": "5de0686a-fb27-40e5-9df0-28ae810d70ca",
+    "modelName": "ElevenLabs Sound Effects V2",
+    "customSeed": -1,
+    "w3CTraceId": "552a682dfabd3adeb9c45481594ad84f",
+    "duration": 10.0,
+    "autoTrim": false,
+    "hasReference": false
+}

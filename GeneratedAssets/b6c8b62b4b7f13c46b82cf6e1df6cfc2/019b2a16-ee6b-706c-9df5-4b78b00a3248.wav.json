@@ -1,0 +1,13 @@
+{
+    "asset": "b6c8b62b4b7f13c46b82cf6e1df6cfc2",
+    "fileName": "019b2a16-ee6b-706c-9df5-4b78b00a3248.wav",
+    "prompt": "game loss",
+    "negativePrompt": "",
+    "model": "5de0686a-fb27-40e5-9df0-28ae810d70ca",
+    "modelName": "ElevenLabs Sound Effects V2",
+    "customSeed": -1,
+    "w3CTraceId": "caa8bd97093e67f355cc4f4eac943e4e",
+    "duration": 10.0,
+    "autoTrim": false,
+    "hasReference": false
+}
