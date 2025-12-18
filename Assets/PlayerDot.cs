@@ -51,6 +51,12 @@ public class PlayerDot : MonoBehaviour
             {
                 PlayerPrefs.SetInt("UnlockedLevel", level + 1);
             }
+            //if (AudioManager.instance != null)
+            //    AudioManager.instance.PlayWin();
+            
+            UIFeedback.instance.Punch();
+          
+
             AudioManager.instance.PlayWin();
 
             messageText.text = "LEVEL " + level + " COMPLETE!";
@@ -89,6 +95,11 @@ public class PlayerDot : MonoBehaviour
 
         if (collision.gameObject.CompareTag("Obstacle"))
         {
+            //if (AudioManager.instance != null)
+            //    AudioManager.instance.PlayLose();
+
+            UIFeedback.instance.Punch();
+                        
             AudioManager.instance.PlayLose();
 
             messageText.text = "GAME OVER"; ;
