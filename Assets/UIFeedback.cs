@@ -4,24 +4,14 @@ using System.Collections;
 public class UIFeedback : MonoBehaviour
 {
     public static UIFeedback instance;
-
     public RectTransform canvasTransform;
     public float punchScale = 1.05f;
-    public float punchDuration = 0.15f;
-
-    private Vector3 originalScale;
+    public float punchDuration = 0.12f;
 
     void Awake()
     {
         instance = this;
-    }
-
-    void Start()
-    {
-        if (canvasTransform == null)
-            canvasTransform = GetComponent<RectTransform>();
-
-        originalScale = canvasTransform.localScale;
+        canvasTransform.localScale = Vector3.one;
     }
 
     public void Punch()
@@ -32,8 +22,8 @@ public class UIFeedback : MonoBehaviour
 
     IEnumerator PunchRoutine()
     {
-        canvasTransform.localScale = originalScale * punchScale;
+        canvasTransform.localScale = Vector3.one * punchScale;
         yield return new WaitForSeconds(punchDuration);
-        canvasTransform.localScale = originalScale;
+        canvasTransform.localScale = Vector3.one;
     }
 }

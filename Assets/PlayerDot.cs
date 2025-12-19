@@ -53,9 +53,9 @@ public class PlayerDot : MonoBehaviour
             }
             //if (AudioManager.instance != null)
             //    AudioManager.instance.PlayWin();
-            
-            UIFeedback.instance.Punch();
-          
+
+            //UIFeedback.instance.Punch();
+            UIFeedback.instance?.Punch();
 
             AudioManager.instance.PlayWin();
 
@@ -98,8 +98,9 @@ public class PlayerDot : MonoBehaviour
             //if (AudioManager.instance != null)
             //    AudioManager.instance.PlayLose();
 
-            UIFeedback.instance.Punch();
-                        
+            //UIFeedback.instance.Punch();
+            UIFeedback.instance?.Punch();
+
             AudioManager.instance.PlayLose();
 
             messageText.text = "GAME OVER"; ;
@@ -115,7 +116,7 @@ public class PlayerDot : MonoBehaviour
         AudioManager.instance.PlayClick();      // click sound
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
-
+   
     public void GoToMainMenu()
     {
         AudioManager.instance.StopGameSounds(); // stops win/lose
