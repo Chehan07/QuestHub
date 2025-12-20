@@ -37,6 +37,8 @@ public class PlayerDot : MonoBehaviour
 
     void Update()
     {
+        if (GameManager.instance.state != GameState.Playing)
+            return;
         if (isGameOver)
             return;
 
@@ -51,11 +53,13 @@ public class PlayerDot : MonoBehaviour
             {
                 PlayerPrefs.SetInt("UnlockedLevel", level + 1);
             }
-        
-            UIFeedback.instance?.Punch();
-            AudioManager.instance.PlayWin();
-            CameraShake.instance?.Shake();
-            HitStop.instance?.Stop();
+
+            //UIFeedback.instance?.Punch();
+            //AudioManager.instance.PlayWin();
+            //CameraShake.instance?.Shake();
+            //HitStop.instance?.Stop();
+            GameManager.instance?.Win();
+
 
             messageText.text = "LEVEL " + level + " COMPLETE!";
             isGameOver = true;
@@ -93,12 +97,11 @@ public class PlayerDot : MonoBehaviour
 
         if (collision.gameObject.CompareTag("Obstacle"))
         {
-            UIFeedback.instance?.Punch();
-            AudioManager.instance.PlayLose();
-            CameraShake.instance?.Shake();
-            HitStop.instance?.Stop();
-
-
+            //UIFeedback.instance?.Punch();
+            //AudioManager.instance.PlayLose();
+            //CameraShake.instance?.Shake();
+            //HitStop.instance?.Stop();
+            GameManager.instance?.Lose();
 
             messageText.text = "GAME OVER"; ;
             isGameOver = true;
