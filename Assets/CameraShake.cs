@@ -18,10 +18,6 @@ public class CameraShake : MonoBehaviour
         StopAllCoroutines();
         StartCoroutine(ShakeRoutine(intensity, duration));
     }
-    public void ShakeButton()
-    {
-        Shake(0.15f, 0.15f);
-    }
 
     IEnumerator ShakeRoutine(float intensity, float duration)
     {

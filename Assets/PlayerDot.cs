@@ -53,10 +53,9 @@ public class PlayerDot : MonoBehaviour
             }
         
             UIFeedback.instance?.Punch();
-
             AudioManager.instance.PlayWin();
-
             CameraShake.instance?.Shake();
+            HitStop.instance?.Stop();
 
             messageText.text = "LEVEL " + level + " COMPLETE!";
             isGameOver = true;
@@ -97,6 +96,8 @@ public class PlayerDot : MonoBehaviour
             UIFeedback.instance?.Punch();
             AudioManager.instance.PlayLose();
             CameraShake.instance?.Shake();
+            HitStop.instance?.Stop();
+
 
 
             messageText.text = "GAME OVER"; ;
