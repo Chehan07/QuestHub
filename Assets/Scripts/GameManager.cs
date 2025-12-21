@@ -22,7 +22,6 @@ public class GameManager : MonoBehaviour
         HitStop.instance?.Stop();
         AudioManager.instance?.PlayWin();
 
-        Debug.Log("GAME WON");
     }
 
     public void Lose()
@@ -36,6 +35,5 @@ public class GameManager : MonoBehaviour
         HitStop.instance?.Stop();
         AudioManager.instance?.PlayLose();
 
-        Debug.Log("GAME LOST");
     }
 }

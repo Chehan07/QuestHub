@@ -116,7 +116,7 @@ public class PlayerDot : MonoBehaviour
         AudioManager.instance.PlayClick();      // click sound
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
-   
+
     public void GoToMainMenu()
     {
         AudioManager.instance.StopGameSounds(); // stops win/lose
@@ -143,6 +143,3 @@ public class PlayerDot : MonoBehaviour
 
 
 }
-
-
-
