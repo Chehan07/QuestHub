@@ -46,7 +46,7 @@ public class MainMenuScript : MonoBehaviour
     public void OpenSettings()
     {
         AudioManager.instance.PlayClick();
-        SceneManager.LoadScene("Settings");
+        //SceneManager.LoadScene("Settings");
     }
     public void ContinueGame()
     {
