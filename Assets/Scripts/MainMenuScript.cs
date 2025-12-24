@@ -14,7 +14,7 @@ public class MainMenuScript : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        AudioManager.instance.PlayBackgroundMusic();
+        AudioManager.instance.ApplyAudioState();
         int unlockedLevel = PlayerPrefs.GetInt("UnlockedLevel", 1);
 
         if (unlockedLevel > 1)

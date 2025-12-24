@@ -15,6 +15,8 @@ public class AudioManager : MonoBehaviour
     public AudioClip backgroundMusic;
 
     private bool musicStarted = false;
+    public bool musicOn;
+    public bool sfxOn;
 
     void Awake()
     {
@@ -22,17 +24,38 @@ public class AudioManager : MonoBehaviour
         {
             instance = this;
             DontDestroyOnLoad(gameObject);
+            LoadSettings();
         }
         else
         {
             Destroy(gameObject);
-            return;
         }
+    }
+    void LoadSettings()
+    {
+        musicOn = PlayerPrefs.GetInt("MusicOn", 1) == 1;
+        sfxOn = PlayerPrefs.GetInt("SFXOn", 1) == 1;
+    }
+
+    public void SaveSettings()
+    {
+        PlayerPrefs.SetInt("MusicOn", musicOn ? 1 : 0);
+        PlayerPrefs.SetInt("SFXOn", sfxOn ? 1 : 0);
+        PlayerPrefs.Save();
+    }
+
+    public void ApplyAudioState()
+    {
+        if (musicOn)
+            PlayBackgroundMusic();
+        else
+            StopBackgroundMusic();
     }
 
     // ---------- UI ----------
     public void PlayClick()
     {
+        if (!sfxOn) return;
         if (uiSource != null && clickSound != null)
             uiSource.PlayOneShot(clickSound);
     }
@@ -40,36 +63,45 @@ public class AudioManager : MonoBehaviour
     // ---------- MUSIC ----------
     public void PlayBackgroundMusic()
     {
-        if (musicStarted) return;
+        if (!musicOn || musicStarted) return;
 
         musicSource.clip = backgroundMusic;
         musicSource.loop = true;
         musicSource.Play();
         musicStarted = true;
     }
+    public void StopBackgroundMusic()
+    {
+        musicSource.Stop();
+
+        musicStarted = false;
+    }
 
     // ---------- GAME EVENTS ----------
     public void PlayWin()
     {
         musicSource.Stop();
-        musicSource.PlayOneShot(winSound);
+        if (sfxOn)
+            musicSource.PlayOneShot(winSound);
     }
 
     public void PlayLose()
     {
         musicSource.Stop();
-        musicSource.PlayOneShot(loseSound);
+        if (sfxOn)
+            musicSource.PlayOneShot(loseSound);
     }
 
     public void StopGameSounds()
     {
         musicSource.Stop();
     }
-    public void StopBackgroundMusic()
+  
+    public void ApplySettings()
     {
-        if (musicSource.isPlaying)
-            musicSource.Stop();
-
-        musicStarted = false;
+        if (musicOn)
+            PlayBackgroundMusic();
+        else
+            StopBackgroundMusic();
     }
 }
