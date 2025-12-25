@@ -18,8 +18,17 @@ public class AudioManager : MonoBehaviour
     public bool musicOn;
     public bool sfxOn;
 
+    [Range(0f, 1f)] public float musicVolume = 1f;
+    [Range(0f, 1f)] public float sfxVolume = 1f;
+
     void Awake()
     {
+        float musicVol = PlayerPrefs.GetFloat("MusicVolume", 1f);
+        float sfxVol = PlayerPrefs.GetFloat("SFXVolume", 1f);
+
+        musicSource.volume = musicVol;
+        uiSource.volume = sfxVol;
+
         if (instance == null)
         {
             instance = this;
@@ -30,22 +39,33 @@ public class AudioManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
+        
     }
     void LoadSettings()
     {
         musicOn = PlayerPrefs.GetInt("MusicOn", 1) == 1;
         sfxOn = PlayerPrefs.GetInt("SFXOn", 1) == 1;
+
+        musicVolume = PlayerPrefs.GetFloat("MusicVolume", 1f);
+        sfxVolume = PlayerPrefs.GetFloat("SFXVolume", 1f);
     }
 
     public void SaveSettings()
     {
         PlayerPrefs.SetInt("MusicOn", musicOn ? 1 : 0);
         PlayerPrefs.SetInt("SFXOn", sfxOn ? 1 : 0);
+
+        PlayerPrefs.SetFloat("MusicVolume", musicVolume);
+        PlayerPrefs.SetFloat("SFXVolume", sfxVolume);
+
         PlayerPrefs.Save();
     }
 
     public void ApplyAudioState()
     {
+        musicSource.volume = musicVolume;
+        uiSource.volume = sfxVolume;
+
         if (musicOn)
             PlayBackgroundMusic();
         else
@@ -104,4 +124,20 @@ public class AudioManager : MonoBehaviour
         else
             StopBackgroundMusic();
     }
+    public void SetMusicVolume(float value)
+    {
+        if (musicSource == null) return;
+
+        musicSource.volume = value;
+        PlayerPrefs.SetFloat("MusicVolume", value);
+    }
+
+    public void SetSFXVolume(float value)
+    {
+        if (uiSource == null) return;
+
+        uiSource.volume = value;
+        PlayerPrefs.SetFloat("SFXVolume", value);
+    }
+
 }

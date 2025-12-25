@@ -7,12 +7,22 @@ public class SettingsUI : MonoBehaviour
 
     public Toggle musicToggle;
     public Toggle sfxToggle;
+
+    public Slider musicSlider;
+    public Slider sfxSlider;
     public void Open()
     {
         gameObject.SetActive(true);
         // Sync toggle visuals with saved state
         musicToggle.SetIsOnWithoutNotify(AudioManager.instance.musicOn);
         sfxToggle.SetIsOnWithoutNotify(AudioManager.instance.sfxOn);
+
+        musicSlider.SetValueWithoutNotify(
+            PlayerPrefs.GetFloat("MusicVolume", 1f)
+        );
+        sfxSlider.SetValueWithoutNotify(
+            PlayerPrefs.GetFloat("SFXVolume", 1f)
+        );
 
         animator.Play("Settings_In");
     }
@@ -40,6 +50,25 @@ public class SettingsUI : MonoBehaviour
     {
         AudioManager.instance.sfxOn = value;
         AudioManager.instance.SaveSettings();
+    }
+
+    public void OnMusicVolumeChanged(float value)
+    {
+        AudioManager.instance.musicVolume = value;
+        AudioManager.instance.ApplyAudioState();
+        AudioManager.instance.SaveSettings();
+    }
+
+    public void OnSFXVolumeChanged(float value)
+    {
+        AudioManager.instance.sfxVolume = value;
+        AudioManager.instance.ApplyAudioState();
+        AudioManager.instance.SaveSettings();
+    }
+    void OnEnable()
+    {
+        musicSlider.SetValueWithoutNotify(AudioManager.instance.musicSource.volume);
+        sfxSlider.SetValueWithoutNotify(AudioManager.instance.uiSource.volume);
     }
 
 }
